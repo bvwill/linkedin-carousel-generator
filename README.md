@@ -34,19 +34,29 @@ The output is a PDF you upload directly to LinkedIn.
 Three visual styles, selected with the `--style` flag:
 
 ### Professional (default)
-Editorial magazine look. Serif headlines (Instrument Serif), clean sans-serif body text (DM Sans). Dark charcoal and warm off-white backgrounds with burnt-orange accents. Uses Gemini-generated background textures and concept illustrations.
+Think editorial magazine layout. Dark charcoal backgrounds, warm off-white cards, burnt-orange accent lines. Headlines in a serif font (Instrument Serif) that feels like The Atlantic, body text in clean sans-serif (DM Sans). AI-generated background textures and concept illustrations give each slide a unique visual anchor.
 
 Best for: thought leadership, frameworks, industry analysis.
 
 ### Bright & Bold (`--style bright`)
-Warm gradient backgrounds (coral, teal, amber, plum). Chunky sans-serif type (Bricolage Grotesque). Emoji art, frosted-glass cards, decorative blobs. All CSS, no image generation needed.
+Warm gradient backgrounds that shift between coral, teal, amber, and plum. Chunky display type (Bricolage Grotesque) with frosted-glass content cards and decorative blob shapes. High visual energy without looking childish. Everything is pure CSS, no image generation needed.
 
-Best for: tips, listicles, lighter topics, higher visual energy.
+Best for: tips, listicles, lighter topics where you want to stand out in the feed.
 
 ### Sketch & Scribble (`--style scribble`)
-Cream paper textures with ruled lines, grid, or dot patterns. Handwriting font (Caveat) for headlines. Inline SVG doodles, sticky notes, marker highlights. All CSS + SVG, no image generation needed.
+Cream paper with ruled lines, grid dots, or graph paper patterns. Headlines in a handwriting font (Caveat) with inline SVG doodles, sticky-note callouts, and marker-style highlights. Feels like someone explained it on a whiteboard. All CSS and SVG, no image generation.
 
-Best for: personal stories, informal advice, "napkin sketch" explanations.
+Best for: personal stories, informal advice, "let me explain this simply" content.
+
+### Choosing a Style
+
+Pick based on the content, not personal preference:
+
+- **Professional** for frameworks, industry analysis, anything that needs to feel authoritative
+- **Bright** for tips, listicles, lighter topics where you want visual energy in the feed
+- **Scribble** for personal stories, informal advice, "let me explain this simply" content
+
+If you are not sure, start with Bright. It has the widest appeal and does not require any API keys.
 
 ## Usage
 
@@ -91,7 +101,7 @@ Puppeteer renders the HTML exactly as it appears in the browser, including web f
 
 ```
 prompt.md                    # The Claude Code skill prompt
-brand-system.css             # Professional variant styles
+brand-system.css             # Shared design tokens (typography, spacing, colors)
 brand-bright.css             # Bright & Bold variant styles
 brand-scribble.css           # Sketch & Scribble variant styles
 slide-templates.md           # Professional slide layout templates
