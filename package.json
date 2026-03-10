@@ -1,0 +1,13 @@
+{
+  "name": "carousel-export",
+  "version": "1.0.0",
+  "description": "Puppeteer-based HTML-to-PDF carousel exporter",
+  "main": "export.js",
+  "scripts": {
+    "export": "node export.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.44.0",
+    "puppeteer": "^23.0.0"
+  }
+}

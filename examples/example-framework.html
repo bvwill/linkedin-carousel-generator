@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What / So What / Now What — Carousel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap');
+
+    :root {
+      --charcoal: #1A1A1A;
+      --paper: #EBEBEB;
+      --accent: #D45D3B;
+      --white: #FFFFFF;
+      --ink: #000000;
+      --muted: #444444;
+
+      --font-display: 'Instrument Serif', serif;
+      --font-body: 'DM Sans', sans-serif;
+
+      --slide-width: 1080px;
+      --slide-height: 1350px;
+      --padding: 80px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+      font-family: var(--font-body);
+    }
+
+    .slide {
+      width: var(--slide-width);
+      height: var(--slide-height);
+      padding: var(--padding);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .slide--dark {
+      background-color: var(--charcoal);
+      color: var(--white);
+    }
+
+    .slide--light {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    /* Contrast overlay: sits between background texture and content */
+    .slide--textured::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .slide--dark.slide--textured::before {
+      background: rgba(26, 26, 26, 0.75);
+    }
+
+    .slide--light.slide--textured::before {
+      background: rgba(235, 235, 235, 0.72);
+    }
+
+    /* All slide content sits above the overlay */
+    .slide--textured > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide__title {
+      font-family: var(--font-display);
+      font-size: 64px;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .slide__subtitle {
+      font-family: var(--font-body);
+      font-size: 32px;
+      line-height: 1.4;
+      opacity: 0.7;
+    }
+
+    .slide__header {
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .slide__body {
+      font-family: var(--font-body);
+      font-size: 36px;
+      line-height: 1.5;
+    }
+
+    .slide__body--small {
+      font-size: 28px;
+    }
+
+    .accent-rule {
+      width: 120px;
+      height: 4px;
+      background: var(--accent);
+      margin: 24px 0;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .arrow-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .arrow-list li {
+      font-family: var(--font-body);
+      font-size: 34px;
+      line-height: 1.5;
+      padding: 12px 0;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .arrow-list li::before {
+      content: '\2192';
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .slide__quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 44px;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .slide__attribution {
+      font-family: var(--font-body);
+      font-size: 24px;
+      opacity: 0.6;
+    }
+
+    .framework-step {
+      margin-bottom: 28px;
+    }
+
+    .framework-step__number {
+      font-family: var(--font-display);
+      font-size: 48px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .framework-step__label {
+      font-family: var(--font-display);
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .framework-step__desc {
+      font-family: var(--font-body);
+      font-size: 28px;
+      opacity: 0.8;
+    }
+
+    .slide__footer {
+      position: absolute;
+      bottom: 40px;
+      left: var(--padding);
+      right: var(--padding);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide__footer-bar {
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .slide__footer-text {
+      font-family: var(--font-body);
+      font-size: 18px;
+      opacity: 0.4;
+    }
+
+    .cta-text {
+      font-family: var(--font-display);
+      font-size: 52px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .cta-action {
+      font-family: var(--font-body);
+      font-size: 32px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .slide__number {
+      position: absolute;
+      top: 40px;
+      right: var(--padding);
+      font-family: var(--font-body);
+      font-size: 18px;
+      opacity: 0.3;
+    }
+
+    /* Accent illustrations — sit above overlay alongside content */
+    .slide__illustration {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .slide__illustration--bottom-right {
+      bottom: 80px;
+      right: 40px;
+      max-width: 380px;
+      max-height: 480px;
+    }
+
+    .slide__illustration--right {
+      top: 50%;
+      right: 40px;
+      transform: translateY(-50%);
+      max-width: 340px;
+      max-height: 420px;
+    }
+
+    .slide__illustration--top-right {
+      top: 60px;
+      right: 40px;
+      max-width: 300px;
+      max-height: 300px;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .slide {
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide slide--dark slide--textured" style="background-image: url('bg-dark.png');">
+    <div class="slide__title">Most PMs answer interview questions backwards</div>
+    <div class="accent-rule"></div>
+    <div class="slide__subtitle">There's a 3-part framework that fixes it instantly</div>
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 2: The Problem (light) — tangled rambling illustration -->
+  <div class="slide slide--light slide--textured" style="background-image: url('bg-light.png');">
+    <div class="slide__number">2</div>
+    <div class="slide__header">The problem</div>
+    <div class="slide__body" style="max-width: 600px;">You get asked "Tell me about a time you led a cross-functional project." You start rambling. Two minutes later, the interviewer is lost.</div>
+    <img class="slide__illustration slide__illustration--bottom-right" src="illus-slide2-problem.png" alt="" style="opacity: 0.9;">
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 3: The Framework (dark) — staircase with icons -->
+  <div class="slide slide--dark slide--textured" style="background-image: url('bg-dark.png');">
+    <div class="slide__number">3</div>
+    <div class="slide__header">The framework</div>
+    <div style="display: flex; gap: 48px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <div class="framework-step">
+          <div class="framework-step__number">1</div>
+          <div class="framework-step__label">What</div>
+          <div class="framework-step__desc">State the fact. What happened, no spin.</div>
+        </div>
+        <div class="framework-step">
+          <div class="framework-step__number">2</div>
+          <div class="framework-step__label">So What</div>
+          <div class="framework-step__desc">Why it mattered. Connect it to business impact.</div>
+        </div>
+        <div class="framework-step">
+          <div class="framework-step__number">3</div>
+          <div class="framework-step__label">Now What</div>
+          <div class="framework-step__desc">What you'd do differently or how you apply it today.</div>
+        </div>
+      </div>
+      <img src="illus-slide3-framework.png" alt="" style="width: 320px; height: auto; opacity: 0.9; align-self: center;">
+    </div>
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Why It Works (light) — confident speaker with bullseye -->
+  <div class="slide slide--light slide--textured" style="background-image: url('bg-light.png');">
+    <div class="slide__number">4</div>
+    <div class="slide__header">Why it works</div>
+    <div class="slide__body" style="max-width: 580px;">It forces you to lead with the outcome. Interviewers don't want your life story. They want to know you can think clearly under pressure.</div>
+    <img class="slide__illustration slide__illustration--right" src="illus-slide4-clarity.png" alt="" style="opacity: 0.85;">
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Where to Use It (dark) — four context vignettes -->
+  <div class="slide slide--dark slide--textured" style="background-image: url('bg-dark.png');">
+    <div class="slide__number">5</div>
+    <div class="slide__header">Where to use it</div>
+    <div style="display: flex; gap: 48px; align-items: flex-start;">
+      <ul class="arrow-list" style="flex: 1;">
+        <li>Behavioral interview questions</li>
+        <li>Stakeholder updates and status reports</li>
+        <li>Post-mortems and retrospectives</li>
+        <li>Any time someone asks "what happened?"</li>
+      </ul>
+      <img src="illus-slide5-contexts.png" alt="" style="width: 340px; height: auto; opacity: 0.85; align-self: center;">
+    </div>
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Quote (light) — quotation marks + celebration -->
+  <div class="slide slide--light slide--textured" style="background-image: url('bg-light.png');">
+    <div class="slide__number">6</div>
+    <img class="slide__illustration slide__illustration--top-right" src="illus-slide6-success.png" alt="" style="opacity: 0.8;">
+    <div class="slide__quote" style="max-width: 700px;">"I used this framework in my Amazon loop and got the offer. It completely changed how I structured my answers."</div>
+    <div class="slide__attribution">— PM coaching client, 2025</div>
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+  <!-- Slide 7: CTA -->
+  <div class="slide slide--dark slide--textured" style="background-image: url('bg-dark.png');">
+    <div class="cta-text">Want the full interview prep framework?</div>
+    <div class="accent-rule"></div>
+    <div class="cta-action">Follow for more or visit willlowrey.com</div>
+    <div class="slide__footer">
+      <div class="slide__footer-bar"></div>
+      <div class="slide__footer-text">willlowrey.com</div>
+    </div>
+  </div>
+
+</body>
+</html>

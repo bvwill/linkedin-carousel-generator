@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --cream: #FDF6EC;
+  --warm-white: #FFFAF3;
+  --ink: #2C2C2C;
+  --pencil: #5A5A5A;
+  --marker-blue: #4A90D9;
+  --marker-orange: #E8854A;
+  --marker-green: #5CB85C;
+  --marker-pink: #E06B8F;
+  --marker-yellow: #F5C842;
+  --highlight-yellow: rgba(245, 200, 66, 0.3);
+  --highlight-blue: rgba(74, 144, 217, 0.2);
+  --highlight-pink: rgba(224, 107, 143, 0.2);
+  --tape-bg: rgba(245, 200, 66, 0.35);
+
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Lexend', sans-serif;
+
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --padding: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #d4c9b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  font-family: var(--font-body);
+}
+
+.slide {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  padding: var(--padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+/* ——— Paper texture overlays ——— */
+
+/* Ruled lines (default) */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 39px,
+    rgba(74, 144, 217, 0.06) 39px,
+    rgba(74, 144, 217, 0.06) 40px
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Grid paper variant */
+.slide--grid::before {
+  background:
+    repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(74, 144, 217, 0.07) 39px, rgba(74, 144, 217, 0.07) 40px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 39px,
+      rgba(74, 144, 217, 0.07) 39px, rgba(74, 144, 217, 0.07) 40px
+    );
+}
+
+/* Dot grid variant */
+.slide--dots::before {
+  background: radial-gradient(circle, rgba(74, 144, 217, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Margin line */
+.slide::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 72px;
+  width: 2px;
+  background: rgba(224, 107, 143, 0.18);
+  z-index: 0;
+}
+
+.slide > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ——— Typography ——— */
+.slide__title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 96px;
+  line-height: 1.0;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.slide__subtitle {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.2;
+  color: var(--pencil);
+}
+
+.slide__header {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.slide__body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.5;
+  color: var(--pencil);
+}
+
+.slide__body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.slide__body--small {
+  font-size: 28px;
+}
+
+/* ——— Marker highlights ——— */
+.underline-orange {
+  display: inline;
+  background-image: linear-gradient(transparent 60%, rgba(232, 133, 74, 0.35) 60%);
+  padding: 0 4px;
+}
+
+.underline-blue {
+  display: inline;
+  background-image: linear-gradient(transparent 60%, var(--highlight-blue) 60%);
+  padding: 0 4px;
+}
+
+.underline-pink {
+  display: inline;
+  background-image: linear-gradient(transparent 60%, var(--highlight-pink) 60%);
+  padding: 0 4px;
+}
+
+.underline-yellow {
+  display: inline;
+  background-image: linear-gradient(transparent 60%, var(--highlight-yellow) 60%);
+  padding: 0 4px;
+}
+
+/* ——— Circled text ——— */
+.circled {
+  display: inline-block;
+  position: relative;
+}
+
+.circled::after {
+  content: '';
+  position: absolute;
+  top: -12px; left: -16px; right: -16px; bottom: -8px;
+  border: 3.5px solid var(--marker-orange);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  opacity: 0.7;
+}
+
+/* ——— Sticky notes ——— */
+.sticky {
+  background: #FFF9C4;
+  padding: 32px 36px;
+  border-radius: 4px;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  transform: rotate(-1.5deg);
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 12px 0;
+  position: relative;
+}
+
+.sticky--blue { background: #DCEEFB; transform: rotate(1deg); }
+.sticky--pink { background: #FCE4EC; transform: rotate(-0.5deg); }
+.sticky--green { background: #E8F5E9; transform: rotate(1.5deg); }
+
+/* ——— Tape decoration ——— */
+.tape {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  background: var(--tape-bg);
+  z-index: 3;
+  border-radius: 2px;
+}
+.tape--tl { top: -12px; left: 30%; transform: rotate(-8deg); }
+.tape--tr { top: -12px; right: 20%; transform: rotate(5deg); }
+
+/* ——— Arrow list ——— */
+.arrow-list {
+  list-style: none;
+  padding: 0;
+}
+
+.arrow-list li {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.45;
+  padding: 14px 0 14px 56px;
+  position: relative;
+  color: var(--ink);
+}
+
+.arrow-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--marker-blue);
+  transform: rotate(-3deg);
+}
+
+/* ——— Checklist ——— */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.45;
+  padding: 14px 0 14px 56px;
+  position: relative;
+  color: var(--ink);
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18px;
+  width: 28px; height: 28px;
+  border: 3px solid var(--marker-blue);
+  border-radius: 4px;
+}
+
+.checklist li.checked::before {
+  background: var(--marker-blue);
+}
+
+.checklist li.checked::after {
+  content: '\2713';
+  position: absolute;
+  left: 4px; top: 12px;
+  font-size: 26px;
+  color: white;
+  font-weight: 700;
+}
+
+/* ——— Highlight box ——— */
+.highlight-box {
+  background: var(--highlight-yellow);
+  border-radius: 8px;
+  padding: 36px 40px;
+  transform: rotate(-0.5deg);
+}
+
+/* ——— Quote ——— */
+.slide__quote-mark {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 200px;
+  line-height: 0.6;
+  color: var(--marker-orange);
+  opacity: 0.2;
+  margin-bottom: -20px;
+}
+
+.slide__quote {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.slide__attribution {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--pencil);
+  opacity: 0.6;
+  margin-top: 16px;
+}
+
+/* ——— Framework steps ——— */
+.framework-step {
+  margin-bottom: 28px;
+}
+
+.framework-step__number {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 52px;
+  color: var(--marker-orange);
+  margin-bottom: 4px;
+}
+
+.framework-step__label {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 44px;
+  margin-bottom: 8px;
+}
+
+.framework-step__desc {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--pencil);
+}
+
+/* ——— CTA ——— */
+.cta-text {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 68px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.cta-action {
+  display: inline-block;
+  background: var(--marker-orange);
+  color: white;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 44px;
+  padding: 20px 48px;
+  border-radius: 8px;
+  transform: rotate(-1deg);
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.1);
+}
+
+/* ——— Accent rule ——— */
+.accent-rule {
+  width: 200px;
+  height: 3px;
+  margin: 24px 0;
+  position: relative;
+  overflow: visible;
+}
+
+/* Scribble SVG divider — place inside .accent-rule */
+.accent-rule svg {
+  width: 100%;
+  height: 8px;
+}
+
+/* ——— Doodle container ——— */
+.doodle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.doodle svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ——— Footer ——— */
+.slide__footer {
+  position: absolute;
+  bottom: 32px;
+  left: var(--padding);
+  right: var(--padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.slide__footer-bar {
+  display: none;
+}
+
+.slide__footer-text {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--pencil);
+  opacity: 0.4;
+}
+
+/* ——— Slide number ——— */
+.slide__number {
+  position: absolute;
+  top: 32px;
+  right: var(--padding);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--marker-blue);
+  opacity: 0.5;
+  z-index: 3;
+}
+
+/* ——— Print ——— */
+@media print {
+  body { background: none; padding: 0; gap: 0; }
+  .slide { page-break-after: always; page-break-inside: avoid; }
+}

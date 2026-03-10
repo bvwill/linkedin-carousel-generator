@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+  --charcoal: #1A1A1A;
+  --paper: #EBEBEB;
+  --accent: #D45D3B;
+  --white: #FFFFFF;
+  --ink: #000000;
+  --muted: #444444;
+
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --slide-width: 1080px;
+  --slide-height: 1350px;
+  --padding: 80px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  font-family: var(--font-body);
+}
+
+.slide {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  padding: var(--padding);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+/* Background variants */
+.slide--dark {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.slide--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Textured backgrounds: use background-image via inline style or additional class.
+   The ::before overlay guarantees text contrast over any texture/illustration. */
+.slide--textured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.slide--dark.slide--textured::before {
+  background: rgba(26, 26, 26, 0.75);
+}
+
+.slide--light.slide--textured::before {
+  background: rgba(235, 235, 235, 0.72);
+}
+
+/* All slide content must sit above the overlay */
+.slide--textured > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography */
+.slide__title {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.slide__subtitle {
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+.slide__header {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.slide__body {
+  font-family: var(--font-body);
+  font-size: 36px;
+  line-height: 1.5;
+}
+
+.slide__body--small {
+  font-size: 28px;
+}
+
+/* Accent elements */
+.accent-rule {
+  width: 120px;
+  height: 4px;
+  background: var(--accent);
+  margin: 24px 0;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* Arrow list */
+.arrow-list {
+  list-style: none;
+  padding: 0;
+}
+
+.arrow-list li {
+  font-family: var(--font-body);
+  font-size: 34px;
+  line-height: 1.5;
+  padding: 12px 0;
+  padding-left: 40px;
+  position: relative;
+}
+
+.arrow-list li::before {
+  content: '\2192';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+/* Quote slide */
+.slide__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1.35;
+  margin-bottom: 24px;
+}
+
+.slide__attribution {
+  font-family: var(--font-body);
+  font-size: 24px;
+  opacity: 0.6;
+}
+
+/* Framework / numbered steps */
+.framework-step {
+  margin-bottom: 28px;
+}
+
+.framework-step__number {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.framework-step__label {
+  font-family: var(--font-display);
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.framework-step__desc {
+  font-family: var(--font-body);
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+/* Footer / branding */
+.slide__footer {
+  position: absolute;
+  bottom: 40px;
+  left: var(--padding);
+  right: var(--padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slide__footer-bar {
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.slide__footer-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  opacity: 0.4;
+}
+
+/* CTA slide */
+.cta-text {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.cta-action {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Slide number */
+.slide__number {
+  position: absolute;
+  top: 40px;
+  right: var(--padding);
+  font-family: var(--font-body);
+  font-size: 18px;
+  opacity: 0.3;
+}
+
+/* Print / PDF export */
+@media print {
+  body {
+    background: none;
+    padding: 0;
+    gap: 0;
+  }
+
+  .slide {
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+}
